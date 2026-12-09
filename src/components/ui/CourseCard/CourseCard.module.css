@@ -7,8 +7,11 @@
   position: relative;
   overflow: visible;
   background-color: #ffffff;
+  border: 1px solid #edf1f5;
   border-radius: 12px;
-  box-shadow: rgba(94, 129, 209, 0.16) 0px 8px 24px;
+  box-shadow:
+    0 2px 8px rgba(94, 129, 209, 0.10),
+    0 1px 3px rgba(15, 23, 42, 0.04);
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -18,7 +21,9 @@
 
 .courseCard:hover {
   transform: translateY(-6px) scale(1.025);
-  box-shadow: rgba(94, 129, 209, 0.24) 0px 12px 30px;
+  box-shadow:
+    0 4px 11px rgba(94, 129, 209, 0.14),
+    0 2px 4px rgba(15, 23, 42, 0.05);
 }
 
 /* Course Thumbnail */
@@ -256,4 +261,3 @@
   font-weight: 700;
   box-shadow: 0 4px 10px rgba(239, 68, 68, 0.25);
 }
-

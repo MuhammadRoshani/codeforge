@@ -126,7 +126,7 @@ export default function LastCourses() {
   }
 
   return (
-    <div className="container section">
+    <div className={`container ${styles.lastCoursesWrapper}`}>
       <div className="sectionHeader">
         <p className="sectionTitle">Latest Courses</p>
         <p className="sectionMore">View All Courses</p>

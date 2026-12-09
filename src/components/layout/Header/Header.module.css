@@ -42,18 +42,18 @@
 }
 
 .headerTop ul li a:hover {
-  color: #1D4ED8;
+  color: #1d4ed8;
 }
 
 .headerTop ul li a {
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: color 0.30s ease;
+  transition: color 0.3s ease;
 }
 
 .activeLink {
-  color:#1D4ED8;
+  color: #1d4ed8;
   font-weight: 600;
 }
 
@@ -65,6 +65,12 @@
 
 .headerTop > div {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.desktopAccount {
   display: flex;
   align-items: center;
   gap: 25px;
@@ -98,12 +104,18 @@
 /* Login Button */
 
 .authBtn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   padding: 10px 30px;
   border: 1px solid #d7dee0;
   border-radius: 8px;
   background-color: #fff;
+  color: inherit;
   font-size: 14px;
   font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   transition:
@@ -113,8 +125,8 @@
 }
 
 .authBtn:hover {
-  background:#f9fcff;
-  border-color:#CBD5E1;
+  background: #f9fcff;
+  border-color: #cbd5e1;
   transform: translateY(-2px);
 }
 
@@ -126,10 +138,10 @@
 /* Header Icons */
 
 .cardIconWrapper {
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   border-radius: 10px;
   padding: 10px;
-  box-shadow: 0 2px 5px rgba(0,0,0,.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -140,15 +152,15 @@
     border-color 0.18s ease;
 }
 
-.cardIconWrapper:hover{
-  background:#f9fcff;
-  border-color:#CBD5E1;
+.cardIconWrapper:hover {
+  background: #f9fcff;
+  border-color: #cbd5e1;
   transform: translateY(-2px);
 }
 
 .cardIconWrapper:active {
   transform: translateY(2px) scale(0.97);
-  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .cardIconWrapper svg {
@@ -171,7 +183,7 @@
   height: 24px;
   padding: 0 5px;
   border-radius: 999px;
-  background-color: #F59E0B;
+  background-color: #f59e0b;
   color: #111827;
   border: 2px solid #fff;
   font-size: 12px;
@@ -193,7 +205,7 @@
   top: 100%;
   width: 100%;
   height: 10px;
-} 
+}
 
 .userProfileMenu {
   position: absolute;
@@ -205,15 +217,15 @@
   background: #fff;
   border-radius: 10px;
   color: #374151;
-  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(12px);
   transition:
-    opacity .22s ease,
-    transform .22s ease,
-    visibility .22s;
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0.22s;
 }
 
 /* Show menu on hover */
@@ -253,8 +265,8 @@
   color: #374151;
   box-sizing: border-box;
   transition:
-    background-color .25s ease,
-    color .25s ease;
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .userProfileMenu .item svg {
@@ -262,10 +274,9 @@
 }
 
 .userProfileMenu .item:hover {
-  background-color: #EFF6FF;
-  color: #1D4ED8;
+  background-color: #eff6ff;
+  color: #1d4ed8;
 }
-
 
 .userProfileMenu p {
   display: flex;
@@ -276,7 +287,7 @@
 
 .item:active,
 .menuButton:active {
-  transform: scale(.985);
+  transform: scale(0.985);
 }
 
 /* logout btn */
@@ -295,9 +306,9 @@
   cursor: pointer;
   text-align: left;
   transition:
-    background-color .2s ease,
-    color .2s ease,
-    transform .08s ease;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.08s ease;
 }
 
 .menuButton p {
@@ -308,8 +319,8 @@
 }
 
 .menuButton:hover {
-  background-color: #EFF6FF;
-  color: #1D4ED8;
+  background-color: #eff6ff;
+  color: #1d4ed8;
 }
 
 .menuButton svg {
@@ -321,10 +332,11 @@
 .caretIcon {
   font-size: 13px !important;
   flex-shrink: 0;
-  transition: transform 0.28s cubic-bezier(.16, 1, .3, 1),
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.2s ease;
-    transform: translateX(0);
-    will-change: transform;
+  transform: translateX(0);
+  will-change: transform;
 }
 
 .userProfileMenu .item:hover .caretIcon,
@@ -370,5 +382,445 @@
 
   to {
     background-position: -200% 0;
+  }
+}
+
+/* Mobile Menu Toggle */
+
+.menuToggle {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #374151;
+  font-size: 23px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s ease;
+}
+
+.menuToggle:hover {
+  background-color: #f9fcff;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+}
+
+.menuToggle:active {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateY(2px) scale(0.93);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile Offcanvas Overlay */
+
+.mobileMenuOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: rgba(15, 23, 42, 0.48);
+  cursor: default;
+}
+
+/* Overlay opening and closing animations */
+
+.mobileMenuOverlayOpen {
+  animation: overlay-fade-in 0.25s ease forwards;
+}
+
+.mobileMenuOverlayClosing {
+  animation: overlay-fade-out 0.25s ease forwards;
+  pointer-events: none;
+}
+
+/* Mobile Offcanvas Panel */
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  width: min(86vw, 380px);
+  height: 100vh;
+  height: 100dvh;
+  background-color: #fff;
+  color: #374151;
+  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.14);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Offcanvas opening and closing animations */
+
+.mobileMenuOpen {
+  animation: offcanvas-slide-in 0.25s ease-out forwards;
+}
+
+.mobileMenuClosing {
+  animation: offcanvas-slide-out 0.25s ease-in forwards;
+  pointer-events: none;
+}
+
+.mobileMenuHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 82px;
+  padding: 12px 22px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mobileMenuLogo {
+  display: block;
+  width: 52px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Mobile Close Button */
+
+.mobileMenuClose {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #374151;
+  font-size: 22px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+/* Changes the close button to red when hovered. */
+.mobileMenuClose:hover {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* Press effect when clicking the close button. */
+.mobileMenuClose:active {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+  transform: translateY(2px) scale(0.9);
+  box-shadow: inset 0 2px 4px rgba(127, 29, 29, 0.12);
+}
+
+/* Mobile Navigation Links */
+
+.mobileMenuContent {
+  flex: 1;
+  padding: 20px 18px 28px;
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mobileNavLink svg {
+  flex-shrink: 0;
+  font-size: 19px;
+}
+
+.mobileNavLink:hover {
+  background-color: #f8fafc;
+  color: #1d4ed8;
+}
+
+.mobileNavLink.activeLink {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.mobileCartCount {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 23px;
+  height: 23px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: #f59e0b;
+  color: #111827;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Mobile Account Section */
+
+.mobileAccountSection {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.mobileSectionTitle {
+  margin: 0 0 8px;
+  padding: 0 12px;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mobileAccountLink,
+.mobileLogoutButton {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #4b5563;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mobileAccountLink svg,
+.mobileLogoutButton svg {
+  flex-shrink: 0;
+  font-size: 19px;
+}
+
+.mobileAccountLink:hover,
+.mobileLogoutButton:hover {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.mobileLogoutButton {
+  margin-top: 5px;
+}
+
+.mobileAuthLoading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 8px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.mobileAuthBtn {
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+}
+
+/* Keyboard Focus */
+
+.menuToggle:focus-visible,
+.mobileMenuClose:focus-visible,
+.mobileNavLink:focus-visible,
+.mobileAccountLink:focus-visible,
+.mobileLogoutButton:focus-visible,
+.mobileAuthBtn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 2px;
+}
+
+/* Offcanvas Animations */
+
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes offcanvas-slide-in {
+  from {
+    opacity: 0.8;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes offcanvas-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: translateX(100%);
+  }
+}
+
+/* Responsive Header */
+
+@media (max-width: 900px) {
+  .header {
+    padding: 14px 22px;
+  }
+
+  .headerTop {
+    grid-template-columns: 1fr auto;
+  }
+
+  .headerTop > ul {
+    display: none;
+  }
+
+  .headerTop > div {
+    gap: 14px;
+  }
+
+  .desktopAccount {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+
+  .logo {
+    width: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    width: 46px;
+  }
+
+  .headerTop > div {
+    gap: 12px;
+  }
+
+  .cardIconWrapper {
+    padding: 9px;
+  }
+
+  .cardIconWrapper svg {
+    font-size: 19px;
+  }
+
+  .menuToggle {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .mobileMenu {
+    width: min(88vw, 360px);
+  }
+
+  .mobileMenuHeader {
+    min-height: 76px;
+    padding: 10px 18px;
+  }
+
+  .mobileMenuContent {
+    padding: 18px 14px 24px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileMenuOverlayOpen,
+  .mobileMenuOverlayClosing,
+  .mobileMenuOpen,
+  .mobileMenuClosing {
+    animation: none;
+  }
+
+  .mobileMenu {
+    transform: translateX(0);
+  }
+
+  .header *,
+  .mobileMenu * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,7 +1,10 @@
+
 .lastCoursesWrapper {
-  width: 1140px;
-  max-width: 100%;
+  width: 1170px;
+  max-width: calc(100% - 32px);
   margin: 0 auto;
+  padding-top: 50px;
+  box-sizing: border-box;
 }
 
 /* Section Header */
@@ -12,6 +15,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 25px;
+  box-sizing: border-box;
 }
 
 /* Course Grid */
@@ -24,20 +28,21 @@
   gap: 30px;
 }
 
-/* Large Desktop */
+/* Large Desktop - 3 Columns */
 
 @media (max-width: 1240px) {
   .lastCoursesWrapper {
-    width: 840px;
+    width: 870px;
   }
 
   .lastCourses {
     grid-template-columns: repeat(3, 270px);
     justify-content: space-between;
+    gap: 30px;
   }
 }
 
-/* Tablet */
+/* Tablet - 2 Columns */
 
 @media (max-width: 920px) {
   .lastCoursesWrapper {
@@ -46,15 +51,18 @@
 
   .lastCourses {
     grid-template-columns: repeat(2, 270px);
+    justify-content: space-between;
     gap: 25px;
   }
 }
 
-/* Mobile */
+/* Mobile - 1 Column */
 
 @media (max-width: 620px) {
   .lastCoursesWrapper {
-    width: 100%;
+    width: calc(100% - 32px);
+    max-width: none;
+    padding-top: 50px;
   }
 
   .lastCourses {
@@ -64,7 +72,7 @@
   }
 
   .lastCoursesWrapper :global(.sectionHeader) {
-    padding: 0 15px;
+    padding: 0 8px;
   }
 }
 

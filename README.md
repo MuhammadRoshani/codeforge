@@ -666,22 +666,20 @@ The main goal is to model a realistic e-learning product rather than a collectio
 
 ---
 
+## Completed Improvements
+
+- [x] Responsive header with mobile off-canvas navigation and smooth animations.
+- [x] Responsive homepage course section and course cards across desktop, tablet, and mobile screens.
+
 ## Future Improvements
 
 Planned improvements for the next iterations of CodeForge include:
 
 - **TanStack Query** for server-state management, caching, refetching, and API data synchronization where it provides a clear benefit.
 - **Dark mode** with a consistent theme system across the application.
-- **Full responsive design** across desktop, tablet, and mobile screen sizes.
+- **Full responsive design** across all remaining pages and components.
 - Expanding the remaining administration modules.
-- Adding automated tests for API, authentication, and payment flows.
 - Introducing more comprehensive API response types.
-- Adding course search and filtering.
-- Improving analytics and admin dashboard reporting.
-- Adding pagination to large admin lists.
-- Expanding the student learning experience.
-- Adding more granular permissions for future staff roles.
-- Introducing automated CI checks for type checking, linting, and production builds.
 
 ## Project Status
 
